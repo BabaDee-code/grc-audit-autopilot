@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 _TZ_NO_COLON = re.compile(r"([+-]\d{2})(\d{2})$")
+_FRACTIONAL_SECONDS = re.compile(r"(\d{2}:\d{2}:\d{2})\.(\d+)")
 _EMPTY = {"", "n/a", "no_information", "not_supported", "none", "null", "never"}
 
 
@@ -37,12 +38,9 @@ def parse_ts(value: Any) -> datetime | None:
         text = text[:-1] + "+00:00"
     if "T" in text or " " in text.strip():
         text = _TZ_NO_COLON.sub(r"\1:\2", text)  # Jira and ServiceNow write +0000
-    # Fractional seconds longer than six digits (Graph, Okta) break fromisoformat on 3.10.
-    if "." in text:
-        head, _, tail = text.partition(".")
-        digits = "".join(c for c in tail if c.isdigit())
-        rest = tail[len(digits) :]
-        text = f"{head}.{digits[:6].ljust(6, '0')}{rest}"
+    # Python 3.10 accepts three or six fractional digits; normalize only the
+    # fractional seconds, leaving any timezone suffix untouched.
+    text = _FRACTIONAL_SECONDS.sub(lambda match: f"{match[1]}.{match[2][:6].ljust(6, '0')}", text)
     try:
         dt = datetime.fromisoformat(text)
     except ValueError:
