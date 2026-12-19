@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the azure collector. One subscription. All names and domains are fictional.",
+    "context": {
+      "subscription_id": "00000000-1111-2222-3333-444444444444"
+    }
+  },
+  "datasets": {
+    "storage_accounts": [
+      {
+        "name": "acmeprodstore",
+        "resource_group": "prod-rg",
+        "https_only": true,
+        "min_tls_version": "TLS1_2",
+        "allow_blob_public_access": false,
+        "encryption_key_source": "Microsoft.Keyvault"
+      },
+      {
+        "name": "acmelogsstore",
+        "resource_group": "ops-rg",
+        "https_only": true,
+        "min_tls_version": "TLS1_2",
+        "allow_blob_public_access": false,
+        "encryption_key_source": "Microsoft.Storage"
+      },
+      {
+        "name": "acmelegacyweb",
+        "resource_group": "legacy-rg",
+        "https_only": false,
+        "min_tls_version": "TLS1_0",
+        "allow_blob_public_access": true,
+        "encryption_key_source": "Microsoft.Storage"
+      }
+    ],
+    "activity_log_diagnostics": [
+      {
+        "name": "export-to-sentinel",
+        "enabled_categories": [
+          "Administrative",
+          "Alert",
+          "Policy",
+          "Security"
+        ],
+        "destination": "/subscriptions/.../workspaces/sentinel"
+      }
+    ],
+    "sql_databases": [
+      {
+        "server": "acme-sql-prod",
+        "database": "orders",
+        "tde_state": "Enabled"
+      },
+      {
+        "server": "acme-sql-prod",
+        "database": "customers",
+        "tde_state": "Enabled"
+      }
+    ],
+    "defender_plans": [
+      {
+        "name": "VirtualMachines",
+        "tier": "Standard"
+      },
+      {
+        "name": "SqlServers",
+        "tier": "Standard"
+      },
+      {
+        "name": "StorageAccounts",
+        "tier": "Free"
+      },
+      {
+        "name": "KeyVaults",
+        "tier": "Standard"
+      }
+    ]
+  }
+}

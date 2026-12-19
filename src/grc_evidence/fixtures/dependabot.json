@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the dependabot collector. Open alerts across the org. All names and domains are fictional.",
+    "context": {
+      "org": "acme-example"
+    }
+  },
+  "datasets": {
+    "open_alerts": [
+      {
+        "id": "api#41",
+        "repo": "api",
+        "package": "jsonwebtoken",
+        "severity": "critical",
+        "created_at": "2026-11-05T00:00:00Z"
+      },
+      {
+        "id": "web#17",
+        "repo": "web",
+        "package": "next",
+        "severity": "high",
+        "created_at": "2026-12-05T00:00:00Z"
+      },
+      {
+        "id": "infra#9",
+        "repo": "infra",
+        "package": "requests",
+        "severity": "high",
+        "created_at": "2026-10-28T00:00:00Z"
+      },
+      {
+        "id": "web#18",
+        "repo": "web",
+        "package": "postcss",
+        "severity": "medium",
+        "created_at": "2026-08-01T00:00:00Z"
+      }
+    ]
+  }
+}

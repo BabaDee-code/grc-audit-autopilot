@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the jamf collector. Five Macs. All names and domains are fictional.",
+    "context": {
+      "url": "https://acme.jamfcloud.com"
+    }
+  },
+  "datasets": {
+    "devices": [
+      {
+        "serial": "C02AAA01",
+        "hostname": "alice-mbp",
+        "user": "alice.nguyen@acme.example",
+        "os": "macOS",
+        "os_version": "15.2",
+        "encrypted": true,
+        "firewall_enabled": true,
+        "last_seen": "2026-12-14T09:00:00Z"
+      },
+      {
+        "serial": "C02AAA02",
+        "hostname": "bob-mbp",
+        "user": "bob.martinez@acme.example",
+        "os": "macOS",
+        "os_version": "15.1.1",
+        "encrypted": true,
+        "firewall_enabled": true,
+        "last_seen": "2026-12-13T18:00:00Z"
+      },
+      {
+        "serial": "C02AAA03",
+        "hostname": "dana-mbp",
+        "user": "dana.lee@acme.example",
+        "os": "macOS",
+        "os_version": "15.2",
+        "encrypted": true,
+        "firewall_enabled": true,
+        "last_seen": "2026-12-14T08:00:00Z"
+      },
+      {
+        "serial": "C02AAA04",
+        "hostname": "farah-mba",
+        "user": "farah.khan@acme.example",
+        "os": "macOS",
+        "os_version": "13.6.1",
+        "encrypted": false,
+        "firewall_enabled": false,
+        "last_seen": "2026-12-12T10:00:00Z"
+      },
+      {
+        "serial": "C02AAA05",
+        "hostname": "loaner-02",
+        "user": null,
+        "os": "macOS",
+        "os_version": "14.7",
+        "encrypted": true,
+        "firewall_enabled": true,
+        "last_seen": "2026-09-20T10:00:00Z"
+      }
+    ]
+  }
+}

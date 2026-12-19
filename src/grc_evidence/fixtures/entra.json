@@ -1,0 +1,191 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the entra collector. Includes a leaver still enabled (ivan.petrov). All names and domains are fictional.",
+    "context": {
+      "tenant_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      "tenant_name": "Acme Example"
+    }
+  },
+  "datasets": {
+    "conditional_access_policies": [
+      {
+        "name": "Require MFA for all users",
+        "state": "enabled",
+        "include_users": [
+          "All"
+        ],
+        "exclude_users": [
+          "breakglass-object-id"
+        ],
+        "include_applications": [
+          "All"
+        ],
+        "built_in_controls": [
+          "mfa"
+        ],
+        "authentication_strength": null
+      },
+      {
+        "name": "Block legacy authentication",
+        "state": "enabled",
+        "include_users": [
+          "All"
+        ],
+        "exclude_users": [],
+        "include_applications": [
+          "All"
+        ],
+        "built_in_controls": [
+          "block"
+        ],
+        "authentication_strength": null
+      }
+    ],
+    "mfa_registration": [
+      {
+        "upn": "alice.nguyen@acme.example",
+        "is_mfa_registered": true,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "bob.martinez@acme.example",
+        "is_mfa_registered": true,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "dana.lee@acme.example",
+        "is_mfa_registered": true,
+        "is_admin": true,
+        "user_type": "member"
+      },
+      {
+        "upn": "ivan.petrov@acme.example",
+        "is_mfa_registered": false,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "julia.rossi@acme.example",
+        "is_mfa_registered": true,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "farah.khan@acme.example",
+        "is_mfa_registered": true,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "george.ito@acme.example",
+        "is_mfa_registered": false,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "hana.park@acme.example",
+        "is_mfa_registered": false,
+        "is_admin": false,
+        "user_type": "member"
+      },
+      {
+        "upn": "breakglass@acme.example",
+        "is_mfa_registered": false,
+        "is_admin": true,
+        "user_type": "member"
+      },
+      {
+        "upn": "partner.consultant_example.org#EXT#@acme.onmicrosoft.com",
+        "is_mfa_registered": false,
+        "is_admin": false,
+        "user_type": "guest"
+      }
+    ],
+    "users": [
+      {
+        "upn": "alice.nguyen@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-12-14T09:00:00Z"
+      },
+      {
+        "upn": "bob.martinez@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-12-12T15:00:00Z"
+      },
+      {
+        "upn": "dana.lee@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-12-14T08:00:00Z"
+      },
+      {
+        "upn": "ivan.petrov@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-11-29T17:00:00Z"
+      },
+      {
+        "upn": "julia.rossi@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-07-01T12:00:00Z"
+      },
+      {
+        "upn": "farah.khan@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-12-13T09:00:00Z"
+      },
+      {
+        "upn": "george.ito@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-12-11T11:00:00Z"
+      },
+      {
+        "upn": "hana.park@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-12-12T13:00:00Z"
+      },
+      {
+        "upn": "evan.brooks@acme.example",
+        "enabled": false,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": "2026-09-30T16:00:00Z"
+      },
+      {
+        "upn": "breakglass@acme.example",
+        "enabled": true,
+        "user_type": "Member",
+        "created": "2021-01-01T00:00:00Z",
+        "last_sign_in": null
+      },
+      {
+        "upn": "partner.consultant_example.org#EXT#@acme.onmicrosoft.com",
+        "enabled": true,
+        "user_type": "Guest",
+        "created": "2026-03-01T00:00:00Z",
+        "last_sign_in": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "global_admins": [
+      "dana.lee@acme.example",
+      "breakglass@acme.example"
+    ]
+  }
+}

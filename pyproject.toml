@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grc-audit-autopilot"
+version = "0.1.0"
+description = "Collect audit-ready control evidence from cloud, identity, code and SaaS APIs instead of screenshots and spreadsheets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Christopher Dada"}]
+keywords = ["grc", "compliance", "soc2", "iso27001", "nist", "audit", "evidence"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Intended Audience :: Information Technology",
+]
+dependencies = ["PyYAML>=6.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34"]
+gcp = ["google-api-python-client>=2.100", "google-auth>=2.23"]
+azure = ["azure-identity>=1.15", "azure-mgmt-storage>=21.0", "azure-mgmt-monitor>=6.0", "azure-mgmt-sql>=3.0", "azure-mgmt-security>=6.0"]
+entra = ["azure-identity>=1.15"]
+all = ["grc-audit-autopilot[aws,gcp,azure]"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.5"]
+
+[project.scripts]
+grc-evidence = "grc_evidence.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grc_evidence = ["fixtures/*.json", "controls/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+ignore = ["B904", "E501"]  # line length is handled by `ruff format`

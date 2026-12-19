@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the workday collector. Includes leavers, new hires and one incomplete record. All names and domains are fictional.",
+    "context": {
+      "report": "https://wd2-impl-services1.workday.com/ccx/service/customreport2/acme/ISU_GRC/Worker_Roster"
+    }
+  },
+  "datasets": {
+    "employees": [
+      {
+        "employee_id": "W1001",
+        "email": "alice.nguyen@acme.example",
+        "name": "Alice Nguyen",
+        "status": "active",
+        "hire_date": "2021-03-01",
+        "termination_date": null,
+        "department": "Engineering",
+        "manager_email": "dana.lee@acme.example"
+      },
+      {
+        "employee_id": "W1002",
+        "email": "bob.martinez@acme.example",
+        "name": "Bob Martinez",
+        "status": "active",
+        "hire_date": "2022-06-15",
+        "termination_date": null,
+        "department": "Engineering",
+        "manager_email": "alice.nguyen@acme.example"
+      },
+      {
+        "employee_id": "W1003",
+        "email": "carol.smith@acme.example",
+        "name": "Carol Smith",
+        "status": "terminated",
+        "hire_date": "2020-08-01",
+        "termination_date": "2026-11-20",
+        "department": "Sales",
+        "manager_email": "dana.lee@acme.example"
+      },
+      {
+        "employee_id": "W1004",
+        "email": "dana.lee@acme.example",
+        "name": "Dana Lee",
+        "status": "active",
+        "hire_date": "2019-05-01",
+        "termination_date": null,
+        "department": "Security",
+        "manager_email": "ceo@acme.example"
+      },
+      {
+        "employee_id": "W1005",
+        "email": "evan.brooks@acme.example",
+        "name": "Evan Brooks",
+        "status": "terminated",
+        "hire_date": "2021-09-01",
+        "termination_date": "2026-10-01",
+        "department": "Finance",
+        "manager_email": "dana.lee@acme.example"
+      },
+      {
+        "employee_id": "W1006",
+        "email": "farah.khan@acme.example",
+        "name": "Farah Khan",
+        "status": "active",
+        "hire_date": "2026-10-15",
+        "termination_date": null,
+        "department": "Engineering",
+        "manager_email": "alice.nguyen@acme.example"
+      },
+      {
+        "employee_id": "W1007",
+        "email": "george.ito@acme.example",
+        "name": "George Ito",
+        "status": "active",
+        "hire_date": "2026-09-01",
+        "termination_date": null,
+        "department": "Sales",
+        "manager_email": "dana.lee@acme.example"
+      },
+      {
+        "employee_id": "W1008",
+        "email": "hana.park@acme.example",
+        "name": "Hana Park",
+        "status": "active",
+        "hire_date": "2026-12-10",
+        "termination_date": null,
+        "department": "Engineering",
+        "manager_email": "alice.nguyen@acme.example"
+      },
+      {
+        "employee_id": "W1009",
+        "email": "ivan.petrov@acme.example",
+        "name": "Ivan Petrov",
+        "status": "terminated",
+        "hire_date": "2023-02-01",
+        "termination_date": "2026-12-01",
+        "department": "Engineering",
+        "manager_email": "alice.nguyen@acme.example"
+      },
+      {
+        "employee_id": "W1010",
+        "email": "julia.rossi@acme.example",
+        "name": "Julia Rossi",
+        "status": "active",
+        "hire_date": "2020-02-01",
+        "termination_date": null,
+        "department": "Finance",
+        "manager_email": null
+      },
+      {
+        "employee_id": "W1011",
+        "email": "kevin.obrien@acme.example",
+        "name": "Kevin O'Brien",
+        "status": "terminated",
+        "hire_date": "2022-04-01",
+        "termination_date": null,
+        "department": "Support",
+        "manager_email": "dana.lee@acme.example"
+      }
+    ]
+  }
+}

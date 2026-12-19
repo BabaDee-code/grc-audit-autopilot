@@ -1,0 +1,150 @@
+# Copy to config.yaml and edit. Secrets never go in this file: each collector
+# reads its credentials from environment variables (see `grc-evidence list`
+# and docs/permissions.md). Remove or disable the sources you do not use.
+
+run:
+  output_dir: evidence
+  frameworks: [soc2, iso27001, nist_800_53]
+
+collectors:
+  # ---- Cloud ----------------------------------------------------------------
+  aws:
+    enabled: true
+    regions: [us-east-1, us-west-2]
+    # profile: audit-readonly
+    inactive_days: 90
+    key_max_age_days: 90
+    root_use_window_days: 30
+    password_min_length: 14
+    password_reuse_prevention: 24
+    backup_retention_min_days: 7
+  gcp:
+    enabled: false
+    project_id: my-project-id
+    allowed_primitive_members: ["group:platform-admins@example.com"]
+    allowed_public_buckets: []
+    key_max_age_days: 90
+  azure:
+    enabled: false
+    subscription_id: 00000000-0000-0000-0000-000000000000
+    require_customer_managed_keys: false
+    required_defender_plans: [VirtualMachines, SqlServers, StorageAccounts, KeyVaults]
+
+  # ---- Identity -------------------------------------------------------------
+  okta:
+    enabled: false
+    domain: example.okta.com
+    inactive_days: 90
+    password_min_length: 12
+  entra:
+    enabled: false
+    inactive_days: 90
+    global_admin_min: 2
+    global_admin_max: 4
+  google_workspace:
+    enabled: false
+    admin_email: admin@example.com
+    super_admin_max: 4
+
+  # ---- Code -----------------------------------------------------------------
+  github:
+    enabled: false
+    org: my-org
+    # repos: [api, web]     # default: every repository in the org
+    required_approvals: 1
+  gitlab:
+    enabled: false
+    group: my-group
+    # url: https://gitlab.example.com
+    owner_max: 3
+  dependabot:
+    enabled: false
+    org: my-org
+    sla_days: {critical: 15, high: 30}
+
+  # ---- HR (pick the one you use) --------------------------------------------
+  workday:
+    enabled: false
+    report_url: https://wd2-impl-services1.workday.com/ccx/service/customreport2/TENANT/ISU_USER/Worker_Roster
+    field_map: {email: Work_Email, status: Active_Status}
+  bamboohr:
+    enabled: false
+    company_domain: mycompany
+  rippling:
+    enabled: false
+
+  # ---- Endpoints ------------------------------------------------------------
+  jamf:
+    enabled: false
+    url: https://example.jamfcloud.com
+    min_os_versions: {macOS: "14.0"}
+    stale_days: 30
+  intune:
+    enabled: false
+    min_os_versions: {Windows: "10.0.19045", iOS: "17.0"}
+  crowdstrike:
+    enabled: false
+    base_url: https://api.crowdstrike.com
+    stale_days: 7
+
+  # ---- Change, incidents and vulnerabilities --------------------------------
+  jira:
+    enabled: false
+    url: https://example.atlassian.net
+    approver_field: customfield_10050
+    change_jql: issuetype = Change AND statusCategory = Done AND resolved >= -90d
+    incident_jql: issuetype = Incident AND created >= -90d
+    incident_sla_days: {highest: 2, high: 7}
+  servicenow:
+    enabled: false
+    instance: example
+    lookback_days: 90
+  linear:
+    enabled: false
+    security_label: security
+  wiz:
+    enabled: false
+    api_url: https://api.us17.app.wiz.io/graphql
+  tenable:
+    enabled: false
+    scan_interval_days: 30
+  snyk:
+    enabled: false
+    org_id: 00000000-0000-0000-0000-000000000000
+
+  # ---- Logging, collaboration, secrets --------------------------------------
+  splunk:
+    enabled: false
+    url: https://example.splunkcloud.com:8089
+    security_indexes: [security, network]
+    retention_min_days: 365
+  datadog:
+    enabled: false
+    site: datadoghq.com
+    retention_min_days: 30
+  microsoft_365:
+    enabled: false
+    max_sharing_capability: externalUserSharingOnly
+    secure_score_min_pct: 60
+  slack:
+    enabled: false
+    admin_max: 5
+  vault:
+    enabled: false
+    addr: https://vault.example.com:8200
+    transit_mount: transit
+    key_max_age_days: 365
+
+  # ---- Training and vendors -------------------------------------------------
+  knowbe4:
+    enabled: false
+    region: us
+  vendors:
+    enabled: false
+    path: examples/vendors.example.yaml
+
+correlations:
+  leaver_grace_days: 1          # how long after termination an account may stay active
+  new_hire_training_days: 30
+  new_hire_lookback_days: 180
+  service_account_patterns: ["svc-*", "breakglass*", "noreply*", "*@*.onmicrosoft.com"]

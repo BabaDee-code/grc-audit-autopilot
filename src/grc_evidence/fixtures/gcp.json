@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the gcp collector. One production project. All names and domains are fictional.",
+    "context": {
+      "project_id": "acme-prod-123456"
+    }
+  },
+  "datasets": {
+    "iam_policy": {
+      "bindings": [
+        {
+          "role": "roles/owner",
+          "members": [
+            "user:dana.lee@acme.example",
+            "group:platform-admins@acme.example"
+          ]
+        },
+        {
+          "role": "roles/editor",
+          "members": [
+            "serviceAccount:123456-compute@developer.gserviceaccount.com",
+            "user:bob.martinez@acme.example"
+          ]
+        },
+        {
+          "role": "roles/viewer",
+          "members": [
+            "group:engineering@acme.example"
+          ]
+        }
+      ],
+      "auditConfigs": [
+        {
+          "service": "allServices",
+          "auditLogConfigs": [
+            {
+              "logType": "ADMIN_READ"
+            },
+            {
+              "logType": "DATA_READ"
+            },
+            {
+              "logType": "DATA_WRITE"
+            }
+          ]
+        }
+      ]
+    },
+    "service_account_keys": [
+      {
+        "service_account": "etl@acme-prod-123456.iam.gserviceaccount.com",
+        "key_id": "a1b2c3",
+        "valid_after_time": "2026-11-01T00:00:00Z"
+      },
+      {
+        "service_account": "legacy-sync@acme-prod-123456.iam.gserviceaccount.com",
+        "key_id": "d4e5f6",
+        "valid_after_time": "2025-02-01T00:00:00Z"
+      }
+    ],
+    "buckets": [
+      {
+        "name": "acme-prod-uploads",
+        "uniform_bucket_level_access": true,
+        "public": false,
+        "kms_key": "projects/acme-prod-123456/locations/us/keyRings/r/cryptoKeys/k"
+      },
+      {
+        "name": "acme-public-assets",
+        "uniform_bucket_level_access": true,
+        "public": true,
+        "kms_key": null
+      },
+      {
+        "name": "acme-old-backups",
+        "uniform_bucket_level_access": false,
+        "public": false,
+        "kms_key": null
+      }
+    ],
+    "sql_instances": [
+      {
+        "name": "prod-db",
+        "backup_enabled": true,
+        "require_ssl": true,
+        "public_ip": false
+      },
+      {
+        "name": "reporting-db",
+        "backup_enabled": true,
+        "require_ssl": false,
+        "public_ip": true
+      }
+    ]
+  }
+}

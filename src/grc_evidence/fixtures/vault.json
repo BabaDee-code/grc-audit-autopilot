@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the vault collector. One Vault cluster. All names and domains are fictional.",
+    "context": {
+      "addr": "https://vault.acme.example:8200",
+      "namespace": null
+    }
+  },
+  "datasets": {
+    "audit_devices": [
+      {
+        "path": "file/",
+        "type": "file"
+      }
+    ],
+    "auth_methods": [
+      {
+        "path": "token/",
+        "type": "token"
+      },
+      {
+        "path": "oidc/",
+        "type": "oidc"
+      },
+      {
+        "path": "userpass/",
+        "type": "userpass"
+      }
+    ],
+    "transit_keys": [
+      {
+        "name": "app-data",
+        "latest_version": 12,
+        "latest_created": "2026-12-01T00:00:00Z",
+        "auto_rotate_period": 2592000
+      },
+      {
+        "name": "legacy-tokens",
+        "latest_version": 1,
+        "latest_created": "2024-06-01T00:00:00Z",
+        "auto_rotate_period": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the jira collector. Change tickets and incidents from the last 90 days. All names and domains are fictional.",
+    "context": {
+      "url": "https://acme.atlassian.net",
+      "approver_field": "customfield_10050"
+    }
+  },
+  "datasets": {
+    "changes": [
+      {
+        "key": "CHG-101",
+        "summary": "Rotate prod database credentials",
+        "status": "Done",
+        "created": "2026-10-02T10:00:00.000+0000",
+        "resolved": "2026-10-03T10:00:00.000+0000",
+        "approvers": [
+          "dana.lee@acme.example"
+        ]
+      },
+      {
+        "key": "CHG-102",
+        "summary": "Upgrade Kubernetes to 1.31",
+        "status": "Done",
+        "created": "2026-10-20T10:00:00.000+0000",
+        "resolved": "2026-10-25T10:00:00.000+0000",
+        "approvers": [
+          "alice.nguyen@acme.example",
+          "dana.lee@acme.example"
+        ]
+      },
+      {
+        "key": "CHG-103",
+        "summary": "Hotfix payment webhook timeout",
+        "status": "Done",
+        "created": "2026-11-12T22:00:00.000+0000",
+        "resolved": "2026-11-12T23:30:00.000+0000",
+        "approvers": []
+      },
+      {
+        "key": "CHG-104",
+        "summary": "Enable WAF managed rules",
+        "status": "Done",
+        "created": "2026-12-01T10:00:00.000+0000",
+        "resolved": "2026-12-02T10:00:00.000+0000",
+        "approvers": [
+          "dana.lee@acme.example"
+        ]
+      }
+    ],
+    "incidents": [
+      {
+        "key": "INC-21",
+        "priority": "Highest",
+        "created": "2026-11-01T10:00:00.000+0000",
+        "resolved": "2026-11-02T08:00:00.000+0000"
+      },
+      {
+        "key": "INC-22",
+        "priority": "High",
+        "created": "2026-10-01T10:00:00.000+0000",
+        "resolved": "2026-10-05T10:00:00.000+0000"
+      },
+      {
+        "key": "INC-23",
+        "priority": "Medium",
+        "created": "2026-09-01T10:00:00.000+0000",
+        "resolved": null
+      },
+      {
+        "key": "INC-24",
+        "priority": "Highest",
+        "created": "2026-12-14T10:00:00.000+0000",
+        "resolved": null
+      }
+    ]
+  }
+}

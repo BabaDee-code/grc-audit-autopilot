@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the knowbe4 collector. Training enrollments. All names and domains are fictional.",
+    "context": {
+      "region": "us"
+    }
+  },
+  "datasets": {
+    "users": [
+      {
+        "id": 0,
+        "email": "alice.nguyen@acme.example",
+        "status": "active"
+      },
+      {
+        "id": 1,
+        "email": "bob.martinez@acme.example",
+        "status": "active"
+      },
+      {
+        "id": 2,
+        "email": "dana.lee@acme.example",
+        "status": "active"
+      },
+      {
+        "id": 3,
+        "email": "farah.khan@acme.example",
+        "status": "active"
+      },
+      {
+        "id": 4,
+        "email": "george.ito@acme.example",
+        "status": "active"
+      },
+      {
+        "id": 5,
+        "email": "julia.rossi@acme.example",
+        "status": "active"
+      }
+    ],
+    "enrollments": [
+      {
+        "user_email": "alice.nguyen@acme.example",
+        "module": "2026 Security Awareness",
+        "status": "Passed",
+        "enrollment_date": "2026-03-01",
+        "completion_date": "2026-03-10"
+      },
+      {
+        "user_email": "bob.martinez@acme.example",
+        "module": "2025 Security Awareness",
+        "status": "Passed",
+        "enrollment_date": "2025-09-15",
+        "completion_date": "2025-10-01"
+      },
+      {
+        "user_email": "bob.martinez@acme.example",
+        "module": "2026 Security Awareness",
+        "status": "In Progress",
+        "enrollment_date": "2026-11-01",
+        "completion_date": null
+      },
+      {
+        "user_email": "dana.lee@acme.example",
+        "module": "2026 Security Awareness",
+        "status": "Passed",
+        "enrollment_date": "2026-05-20",
+        "completion_date": "2026-06-01"
+      },
+      {
+        "user_email": "farah.khan@acme.example",
+        "module": "New Hire Security Basics",
+        "status": "Passed",
+        "enrollment_date": "2026-10-15",
+        "completion_date": "2026-10-20"
+      },
+      {
+        "user_email": "george.ito@acme.example",
+        "module": "New Hire Security Basics",
+        "status": "Past Due",
+        "enrollment_date": "2026-09-01",
+        "completion_date": null
+      },
+      {
+        "user_email": "julia.rossi@acme.example",
+        "module": "2026 Security Awareness",
+        "status": "Passed",
+        "enrollment_date": "2026-01-20",
+        "completion_date": "2026-02-01"
+      }
+    ]
+  }
+}

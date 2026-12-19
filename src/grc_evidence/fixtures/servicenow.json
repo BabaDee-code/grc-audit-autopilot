@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the servicenow collector. Changes and incidents from the last 90 days. All names and domains are fictional.",
+    "context": {
+      "instance": "acme",
+      "lookback_days": 90
+    }
+  },
+  "datasets": {
+    "change_requests": [
+      {
+        "number": "CHG0030001",
+        "type": "Normal",
+        "state": "Closed",
+        "approval": "Approved",
+        "closed_at": "2026-10-10 12:00:00"
+      },
+      {
+        "number": "CHG0030002",
+        "type": "Standard",
+        "state": "Closed",
+        "approval": "Approved",
+        "closed_at": "2026-11-02 12:00:00"
+      },
+      {
+        "number": "CHG0030003",
+        "type": "Emergency",
+        "state": "Closed",
+        "approval": "Not Yet Requested",
+        "closed_at": "2026-11-20 03:00:00"
+      },
+      {
+        "number": "CHG0030004",
+        "type": "Normal",
+        "state": "New",
+        "approval": "Requested",
+        "closed_at": null
+      }
+    ],
+    "incidents": [
+      {
+        "number": "INC0010001",
+        "priority": "1 - Critical",
+        "made_sla": true,
+        "opened_at": "2026-10-05 09:00:00",
+        "resolved_at": "2026-10-05 13:00:00"
+      },
+      {
+        "number": "INC0010002",
+        "priority": "2 - High",
+        "made_sla": true,
+        "opened_at": "2026-11-01 09:00:00",
+        "resolved_at": "2026-11-04 09:00:00"
+      },
+      {
+        "number": "INC0010003",
+        "priority": "3 - Moderate",
+        "made_sla": true,
+        "opened_at": "2026-12-01 09:00:00",
+        "resolved_at": "2026-12-02 09:00:00"
+      }
+    ]
+  }
+}

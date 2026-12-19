@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the linear collector. Issues labelled security. All names and domains are fictional.",
+    "context": {
+      "label": "security"
+    }
+  },
+  "datasets": {
+    "security_issues": [
+      {
+        "id": "SEC-12",
+        "title": "Rate limit login endpoint",
+        "priority": "urgent",
+        "created": "2026-11-01T10:00:00.000Z",
+        "completed": "2026-11-05T10:00:00.000Z",
+        "state": "Done"
+      },
+      {
+        "id": "SEC-15",
+        "title": "Remove wildcard CORS on admin API",
+        "priority": "high",
+        "created": "2026-09-01T10:00:00.000Z",
+        "completed": null,
+        "state": "In Progress"
+      },
+      {
+        "id": "SEC-18",
+        "title": "Tidy security headers on docs site",
+        "priority": "low",
+        "created": "2026-06-01T10:00:00.000Z",
+        "completed": null,
+        "state": "Backlog"
+      }
+    ]
+  }
+}

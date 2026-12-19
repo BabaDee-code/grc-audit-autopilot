@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the crowdstrike collector. Sensors on most, but not all, managed computers. All names and domains are fictional.",
+    "context": {
+      "base_url": "https://api.crowdstrike.com"
+    }
+  },
+  "datasets": {
+    "hosts": [
+      {
+        "hostname": "alice-mbp",
+        "serial": "C02AAA01",
+        "platform": "Mac",
+        "sensor_version": "7.20",
+        "last_seen": "2026-12-14T09:00:00Z",
+        "prevention_policy_applied": true
+      },
+      {
+        "hostname": "bob-mbp",
+        "serial": "C02AAA02",
+        "platform": "Mac",
+        "sensor_version": "7.20",
+        "last_seen": "2026-12-14T09:00:00Z",
+        "prevention_policy_applied": true
+      },
+      {
+        "hostname": "dana-mbp",
+        "serial": "C02AAA03",
+        "platform": "Mac",
+        "sensor_version": "7.20",
+        "last_seen": "2026-12-14T09:00:00Z",
+        "prevention_policy_applied": true
+      },
+      {
+        "hostname": "loaner-02",
+        "serial": "C02AAA05",
+        "platform": "Mac",
+        "sensor_version": "7.10",
+        "last_seen": "2026-09-20T10:00:00Z",
+        "prevention_policy_applied": true
+      },
+      {
+        "hostname": "JULIA-LT",
+        "serial": "W-001",
+        "platform": "Windows",
+        "sensor_version": "7.21",
+        "last_seen": "2026-12-14T07:00:00Z",
+        "prevention_policy_applied": true
+      },
+      {
+        "hostname": "GEORGE-LT",
+        "serial": "W-002",
+        "platform": "Windows",
+        "sensor_version": "7.21",
+        "last_seen": "2026-12-13T07:00:00Z",
+        "prevention_policy_applied": false
+      }
+    ]
+  }
+}

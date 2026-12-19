@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the splunk collector. Indexes and saved searches. All names and domains are fictional.",
+    "context": {
+      "url": "https://acme.splunkcloud.com:8089"
+    }
+  },
+  "datasets": {
+    "indexes": [
+      {
+        "name": "security",
+        "retention_days": 400,
+        "disabled": false
+      },
+      {
+        "name": "network",
+        "retention_days": 365,
+        "disabled": false
+      },
+      {
+        "name": "app",
+        "retention_days": 90,
+        "disabled": false
+      },
+      {
+        "name": "_internal",
+        "retention_days": 30,
+        "disabled": false
+      }
+    ],
+    "saved_searches": [
+      {
+        "name": "Brute force login",
+        "scheduled": true,
+        "disabled": false,
+        "actions": "email,notable"
+      },
+      {
+        "name": "Impossible travel",
+        "scheduled": true,
+        "disabled": false,
+        "actions": "email,notable"
+      },
+      {
+        "name": "New admin granted",
+        "scheduled": true,
+        "disabled": false,
+        "actions": "email,notable"
+      },
+      {
+        "name": "CloudTrail disabled",
+        "scheduled": true,
+        "disabled": false,
+        "actions": "email,notable"
+      },
+      {
+        "name": "Mass file download",
+        "scheduled": true,
+        "disabled": false,
+        "actions": "email,notable"
+      },
+      {
+        "name": "Okta MFA reset",
+        "scheduled": true,
+        "disabled": false,
+        "actions": "email,notable"
+      },
+      {
+        "name": "Old VPN alert",
+        "scheduled": true,
+        "disabled": true,
+        "actions": "email"
+      }
+    ]
+  }
+}

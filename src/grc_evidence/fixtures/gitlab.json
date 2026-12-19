@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the gitlab collector. One group with three projects. All names and domains are fictional.",
+    "context": {
+      "group": "acme-example",
+      "url": "https://gitlab.com"
+    }
+  },
+  "datasets": {
+    "group": {
+      "full_path": "acme-example",
+      "require_two_factor_authentication": false,
+      "two_factor_grace_period": 48
+    },
+    "projects": [
+      {
+        "path": "acme-example/backend",
+        "default_branch": "main",
+        "protected": true,
+        "allow_force_push": false,
+        "push_access_levels": [
+          40
+        ],
+        "approvals_required": 1,
+        "author_can_approve": false
+      },
+      {
+        "path": "acme-example/frontend",
+        "default_branch": "main",
+        "protected": true,
+        "allow_force_push": false,
+        "push_access_levels": [
+          30
+        ],
+        "approvals_required": 0,
+        "author_can_approve": true
+      },
+      {
+        "path": "acme-example/data-pipeline",
+        "default_branch": "main",
+        "protected": true,
+        "allow_force_push": false,
+        "push_access_levels": [
+          0
+        ],
+        "approvals_required": 2,
+        "author_can_approve": false
+      }
+    ],
+    "members": [
+      {
+        "username": "dana.lee",
+        "access_level": 50,
+        "state": "active"
+      },
+      {
+        "username": "alice.nguyen",
+        "access_level": 50,
+        "state": "active"
+      },
+      {
+        "username": "bob.martinez",
+        "access_level": 40,
+        "state": "active"
+      },
+      {
+        "username": "george.ito",
+        "access_level": 30,
+        "state": "active"
+      }
+    ]
+  }
+}

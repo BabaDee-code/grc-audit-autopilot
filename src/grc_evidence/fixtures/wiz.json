@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the wiz collector. Open issues. All names and domains are fictional.",
+    "context": {
+      "api_url": "https://api.us17.app.wiz.io/graphql"
+    }
+  },
+  "datasets": {
+    "open_issues": [
+      {
+        "id": "wiz-001",
+        "severity": "CRITICAL",
+        "created_at": "2026-12-01T00:00:00Z",
+        "status": "OPEN",
+        "rule": "Publicly exposed VM with critical vulnerability",
+        "resource": "bastion-01"
+      },
+      {
+        "id": "wiz-002",
+        "severity": "HIGH",
+        "created_at": "2026-10-01T00:00:00Z",
+        "status": "IN_PROGRESS",
+        "rule": "Admin role attached to Lambda",
+        "resource": "report-generator"
+      },
+      {
+        "id": "wiz-003",
+        "severity": "MEDIUM",
+        "created_at": "2026-07-01T00:00:00Z",
+        "status": "OPEN",
+        "rule": "Unused access key",
+        "resource": "legacy-reporting"
+      }
+    ]
+  }
+}

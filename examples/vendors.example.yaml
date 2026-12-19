@@ -1,0 +1,17 @@
+# Vendor register read by the `vendors` collector. Keep it in your repo, or
+# export it from your GRC tool or spreadsheet as YAML or CSV with these fields.
+vendors:
+  - name: Example Cloud Provider
+    criticality: critical      # critical | high | medium | low
+    owner: security@example.com
+    last_review_date: 2026-03-15
+    soc2_report_expiry: 2027-05-31
+    dpa_signed: true
+    data_access: true
+  - name: Example Payroll Service
+    criticality: high
+    owner: finance@example.com
+    last_review_date: 2026-06-01
+    soc2_report_expiry: 2027-06-30
+    dpa_signed: true
+    data_access: true

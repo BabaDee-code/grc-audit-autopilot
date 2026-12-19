@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the datadog collector. Log indexes and monitors. All names and domains are fictional.",
+    "context": {
+      "site": "datadoghq.com"
+    }
+  },
+  "datasets": {
+    "log_indexes": [
+      {
+        "name": "main",
+        "retention_days": 15
+      },
+      {
+        "name": "security",
+        "retention_days": 90
+      }
+    ],
+    "monitors": [
+      {
+        "id": 1,
+        "name": "API error rate",
+        "type": "metric alert",
+        "muted": false,
+        "notifies": true
+      },
+      {
+        "id": 2,
+        "name": "Suspicious IAM activity",
+        "type": "log alert",
+        "muted": true,
+        "notifies": true
+      },
+      {
+        "id": 3,
+        "name": "Disk space low",
+        "type": "metric alert",
+        "muted": false,
+        "notifies": false
+      }
+    ]
+  }
+}

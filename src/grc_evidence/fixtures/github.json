@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the github collector. One organization with four repositories. All names and domains are fictional.",
+    "context": {
+      "org": "acme-example"
+    }
+  },
+  "datasets": {
+    "organization": {
+      "login": "acme-example",
+      "two_factor_requirement_enabled": true,
+      "default_repository_permission": "write"
+    },
+    "repositories": [
+      {
+        "name": "api",
+        "archived": false,
+        "visibility": "private",
+        "default_branch": "main",
+        "branch_protected": true,
+        "required_approvals": 2,
+        "force_push_blocked": true,
+        "secret_scanning": true,
+        "push_protection": true
+      },
+      {
+        "name": "web",
+        "archived": false,
+        "visibility": "private",
+        "default_branch": "main",
+        "branch_protected": true,
+        "required_approvals": 1,
+        "force_push_blocked": true,
+        "secret_scanning": true,
+        "push_protection": true
+      },
+      {
+        "name": "infra",
+        "archived": false,
+        "visibility": "private",
+        "default_branch": "main",
+        "branch_protected": false,
+        "required_approvals": 0,
+        "force_push_blocked": false,
+        "secret_scanning": false,
+        "push_protection": false
+      },
+      {
+        "name": "old-marketing-site",
+        "archived": true,
+        "visibility": "public",
+        "default_branch": "master",
+        "branch_protected": false,
+        "required_approvals": 0,
+        "force_push_blocked": false,
+        "secret_scanning": false,
+        "push_protection": false
+      }
+    ]
+  }
+}

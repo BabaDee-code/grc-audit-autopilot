@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the snyk collector. Open critical and high issues, all within SLA. All names and domains are fictional.",
+    "context": {
+      "org_id": "11111111-2222-3333-4444-555555555555"
+    }
+  },
+  "datasets": {
+    "open_issues": [
+      {
+        "id": "snyk-a1",
+        "title": "Prototype pollution in lodash",
+        "severity": "high",
+        "created_at": "2026-12-01T00:00:00Z",
+        "type": "package_vulnerability"
+      },
+      {
+        "id": "snyk-a2",
+        "title": "SQL injection in report query",
+        "severity": "critical",
+        "created_at": "2026-12-08T00:00:00Z",
+        "type": "code"
+      }
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the okta collector. Includes a leaver (carol.smith) and an account with no HR record (contractor.temp). All names and domains are fictional.",
+    "context": {
+      "domain": "acme.okta.com"
+    }
+  },
+  "datasets": {
+    "auth_policies": [
+      {
+        "id": "00p1",
+        "name": "Default Policy",
+        "type": "OKTA_SIGN_ON",
+        "status": "ACTIVE",
+        "rules": [
+          {
+            "name": "Require MFA everywhere",
+            "status": "ACTIVE",
+            "access": "ALLOW",
+            "require_factor": true,
+            "factor_mode": null
+          },
+          {
+            "name": "Block high-risk countries",
+            "status": "ACTIVE",
+            "access": "DENY",
+            "require_factor": false,
+            "factor_mode": null
+          }
+        ]
+      },
+      {
+        "id": "00p2",
+        "name": "Legacy HR App",
+        "type": "ACCESS_POLICY",
+        "status": "ACTIVE",
+        "rules": [
+          {
+            "name": "Office network password only",
+            "status": "ACTIVE",
+            "access": "ALLOW",
+            "require_factor": null,
+            "factor_mode": "1FA"
+          }
+        ]
+      }
+    ],
+    "password_policies": [
+      {
+        "name": "Default Policy",
+        "status": "ACTIVE",
+        "min_length": 12,
+        "history_count": 24
+      },
+      {
+        "name": "Contractors",
+        "status": "ACTIVE",
+        "min_length": 8,
+        "history_count": 4
+      }
+    ],
+    "users": [
+      {
+        "id": "00u0",
+        "login": "alice.nguyen@acme.example",
+        "email": "alice.nguyen@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-14T09:00:00.000Z"
+      },
+      {
+        "id": "00u1",
+        "login": "bob.martinez@acme.example",
+        "email": "bob.martinez@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "id": "00u2",
+        "login": "carol.smith@acme.example",
+        "email": "carol.smith@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-11-18T10:00:00.000Z"
+      },
+      {
+        "id": "00u3",
+        "login": "dana.lee@acme.example",
+        "email": "dana.lee@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-14T08:00:00.000Z"
+      },
+      {
+        "id": "00u4",
+        "login": "farah.khan@acme.example",
+        "email": "farah.khan@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-13T09:30:00.000Z"
+      },
+      {
+        "id": "00u5",
+        "login": "george.ito@acme.example",
+        "email": "george.ito@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-11T11:00:00.000Z"
+      },
+      {
+        "id": "00u6",
+        "login": "hana.park@acme.example",
+        "email": "hana.park@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-12T13:00:00.000Z"
+      },
+      {
+        "id": "00u7",
+        "login": "julia.rossi@acme.example",
+        "email": "julia.rossi@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-07-01T12:00:00.000Z"
+      },
+      {
+        "id": "00u8",
+        "login": "contractor.temp@acme.example",
+        "email": "contractor.temp@acme.example",
+        "status": "ACTIVE",
+        "created": "2021-01-01T00:00:00.000Z",
+        "last_login": "2026-12-01T12:00:00.000Z"
+      },
+      {
+        "id": "00u9",
+        "login": "svc-backup@acme.example",
+        "email": "svc-backup@acme.example",
+        "status": "ACTIVE",
+        "created": "2026-01-05T00:00:00.000Z",
+        "last_login": null
+      }
+    ],
+    "admins": [
+      {
+        "id": "00u3",
+        "login": "dana.lee@acme.example",
+        "active_factors": [
+          "push",
+          "webauthn"
+        ]
+      },
+      {
+        "id": "00u0",
+        "login": "alice.nguyen@acme.example",
+        "active_factors": [
+          "webauthn"
+        ]
+      },
+      {
+        "id": "00u1",
+        "login": "bob.martinez@acme.example",
+        "active_factors": []
+      }
+    ]
+  }
+}

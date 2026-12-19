@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the intune collector. Three Windows PCs and one iPhone. All names and domains are fictional.",
+    "context": {
+      "source": "intune"
+    }
+  },
+  "datasets": {
+    "devices": [
+      {
+        "serial": "W-001",
+        "hostname": "JULIA-LT",
+        "user": "julia.rossi@acme.example",
+        "os": "Windows",
+        "os_version": "10.0.22631.4602",
+        "encrypted": true,
+        "last_seen": "2026-12-14T07:00:00Z",
+        "compliant": true
+      },
+      {
+        "serial": "W-002",
+        "hostname": "GEORGE-LT",
+        "user": "george.ito@acme.example",
+        "os": "Windows",
+        "os_version": "10.0.22631.4602",
+        "encrypted": true,
+        "last_seen": "2026-12-13T07:00:00Z",
+        "compliant": true
+      },
+      {
+        "serial": "W-003",
+        "hostname": "FINANCE-KIOSK",
+        "user": null,
+        "os": "Windows",
+        "os_version": "10.0.19044.3086",
+        "encrypted": false,
+        "last_seen": "2026-12-10T07:00:00Z",
+        "compliant": false
+      },
+      {
+        "serial": "IOS-01",
+        "hostname": "Dana iPhone",
+        "user": "dana.lee@acme.example",
+        "os": "iOS",
+        "os_version": "18.2",
+        "encrypted": true,
+        "last_seen": "2026-12-14T07:00:00Z",
+        "compliant": true
+      }
+    ]
+  }
+}

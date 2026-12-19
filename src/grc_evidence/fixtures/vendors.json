@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the vendors collector. A small vendor register. All names and domains are fictional.",
+    "context": {
+      "register": "vendors.yaml"
+    }
+  },
+  "datasets": {
+    "vendors": [
+      {
+        "name": "Amazon Web Services",
+        "criticality": "critical",
+        "owner": "dana.lee@acme.example",
+        "last_review_date": "2026-03-15",
+        "soc2_report_expiry": "2027-05-31",
+        "dpa_signed": true,
+        "data_access": true
+      },
+      {
+        "name": "Okta",
+        "criticality": "high",
+        "owner": "dana.lee@acme.example",
+        "last_review_date": "2025-08-01",
+        "soc2_report_expiry": "2027-02-28",
+        "dpa_signed": true,
+        "data_access": true
+      },
+      {
+        "name": "PayrollCo",
+        "criticality": "high",
+        "owner": "julia.rossi@acme.example",
+        "last_review_date": "2026-06-01",
+        "soc2_report_expiry": "2026-06-30",
+        "dpa_signed": true,
+        "data_access": true
+      },
+      {
+        "name": "Slack",
+        "criticality": "medium",
+        "owner": "alice.nguyen@acme.example",
+        "last_review_date": "2026-01-10",
+        "soc2_report_expiry": "2027-01-31",
+        "dpa_signed": true,
+        "data_access": true
+      },
+      {
+        "name": "Email Marketing Tool",
+        "criticality": "low",
+        "owner": "george.ito@acme.example",
+        "last_review_date": null,
+        "soc2_report_expiry": null,
+        "dpa_signed": false,
+        "data_access": true
+      }
+    ]
+  }
+}

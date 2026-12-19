@@ -1,0 +1,228 @@
+# Control catalog: maps every evidence check to framework controls.
+#
+# These are reference mappings written to be reasonable starting points. Your
+# auditor and your own control set have the final say, so treat this file as
+# yours to edit. Every check id must appear under `checks`, and every control id
+# used there must be defined under its framework (tests enforce both).
+
+frameworks:
+  soc2:
+    name: SOC 2 (2017 Trust Services Criteria, revised 2022 points of focus)
+    controls:
+      CC1.4: Commitment to attract, develop and retain competent individuals (security training)
+      CC6.1: Logical access security software, infrastructure and architectures
+      CC6.2: User registration, authorization and removal
+      CC6.3: Role-based access, least privilege and access removal
+      CC6.6: Security measures against threats from outside system boundaries
+      CC6.7: Restricts transmission and movement of information; encryption
+      CC6.8: Prevents or detects unauthorized or malicious software
+      CC7.1: Detection and monitoring of configuration changes and vulnerabilities
+      CC7.2: Monitors system components for anomalies indicative of malicious acts
+      CC7.3: Evaluates security events to determine whether they are incidents
+      CC7.4: Responds to identified security incidents
+      CC8.1: Authorizes, designs, tests, approves and implements changes
+      CC9.2: Assesses and manages risks associated with vendors and business partners
+      A1.2: Environmental protections, backup and recovery infrastructure
+  iso27001:
+    name: ISO/IEC 27001:2022 Annex A
+    controls:
+      A.5.15: Access control
+      A.5.16: Identity management
+      A.5.17: Authentication information
+      A.5.18: Access rights
+      A.5.19: Information security in supplier relationships
+      A.5.20: Addressing information security within supplier agreements
+      A.5.22: Monitoring, review and change management of supplier services
+      A.5.23: Information security for use of cloud services
+      A.5.26: Response to information security incidents
+      A.6.3: Information security awareness, education and training
+      A.6.5: Responsibilities after termination or change of employment
+      A.8.1: User endpoint devices
+      A.8.2: Privileged access rights
+      A.8.4: Access to source code
+      A.8.5: Secure authentication
+      A.8.7: Protection against malware
+      A.8.8: Management of technical vulnerabilities
+      A.8.9: Configuration management
+      A.8.12: Data leakage prevention
+      A.8.13: Information backup
+      A.8.15: Logging
+      A.8.16: Monitoring activities
+      A.8.24: Use of cryptography
+      A.8.25: Secure development life cycle
+      A.8.32: Change management
+  nist_800_53:
+    name: NIST SP 800-53 Rev. 5
+    controls:
+      AC-2: Account Management
+      AC-2(3): Account Management | Disable Accounts
+      AC-3: Access Enforcement
+      AC-6: Least Privilege
+      AC-6(5): Least Privilege | Privileged Accounts
+      AT-2: Literacy Training and Awareness
+      AU-2: Event Logging
+      AU-6: Audit Record Review, Analysis, and Reporting
+      AU-9: Protection of Audit Information
+      AU-11: Audit Record Retention
+      AU-12: Audit Record Generation
+      CM-3: Configuration Change Control
+      CM-5: Access Restrictions for Change
+      CM-6: Configuration Settings
+      CM-8: System Component Inventory
+      CP-9: System Backup
+      IA-2(1): Multi-Factor Authentication to Privileged Accounts
+      IA-2(2): Multi-Factor Authentication to Non-Privileged Accounts
+      IA-4: Identifier Management
+      IA-5: Authenticator Management
+      IA-5(1): Authenticator Management | Password-Based Authentication
+      IR-4: Incident Handling
+      IR-5: Incident Monitoring
+      PS-4: Personnel Termination
+      RA-5: Vulnerability Monitoring and Scanning
+      SA-9: External System Services
+      SC-7: Boundary Protection
+      SC-8: Transmission Confidentiality and Integrity
+      SC-12: Cryptographic Key Establishment and Management
+      SC-28: Protection of Information at Rest
+      SI-2: Flaw Remediation
+      SI-3: Malicious Code Protection
+      SI-4: System Monitoring
+      SR-6: Supplier Assessments and Reviews
+
+# Reusable mappings
+x-mfa-admin: &mfa_admin {soc2: [CC6.1], iso27001: [A.8.2, A.8.5], nist_800_53: ["IA-2(1)"]}
+x-mfa-users: &mfa_users {soc2: [CC6.1], iso27001: [A.8.5], nist_800_53: ["IA-2(1)", "IA-2(2)"]}
+x-inactive: &inactive {soc2: [CC6.2, CC6.3], iso27001: [A.5.18], nist_800_53: [AC-2, "AC-2(3)"]}
+x-priv-count: &priv_count {soc2: [CC6.3], iso27001: [A.8.2], nist_800_53: ["AC-6(5)"]}
+x-password: &password {soc2: [CC6.1], iso27001: [A.5.17], nist_800_53: [IA-5, "IA-5(1)"]}
+x-key-rotation: &key_rotation {soc2: [CC6.1], iso27001: [A.5.17, A.8.24], nist_800_53: [IA-5, SC-12]}
+x-encrypt-rest: &encrypt_rest {soc2: [CC6.1, CC6.7], iso27001: [A.8.24], nist_800_53: [SC-28]}
+x-public-data: &public_data {soc2: [CC6.1, CC6.6], iso27001: [A.8.12, A.5.23], nist_800_53: [AC-3, SC-7]}
+x-logging: &logging {soc2: [CC7.2], iso27001: [A.8.15], nist_800_53: [AU-2, AU-12]}
+x-retention: &retention {soc2: [CC7.2], iso27001: [A.8.15], nist_800_53: [AU-11]}
+x-backup: &backup {soc2: [A1.2], iso27001: [A.8.13], nist_800_53: [CP-9]}
+x-vuln-sla: &vuln_sla {soc2: [CC7.1], iso27001: [A.8.8], nist_800_53: [RA-5, SI-2]}
+x-branch: &branch {soc2: [CC8.1], iso27001: [A.8.4, A.8.32], nist_800_53: [CM-3, CM-5]}
+x-change-approved: &change_approved {soc2: [CC8.1], iso27001: [A.8.32], nist_800_53: [CM-3]}
+x-incident: &incident {soc2: [CC7.3, CC7.4], iso27001: [A.5.26], nist_800_53: [IR-4, IR-5]}
+x-endpoint-encrypt: &endpoint_encrypt {soc2: [CC6.1, CC6.7], iso27001: [A.8.1, A.8.24], nist_800_53: [SC-28]}
+x-endpoint-config: &endpoint_config {soc2: [CC7.1], iso27001: [A.8.1, A.8.9], nist_800_53: [CM-6, SI-2]}
+x-endpoint-inventory: &endpoint_inventory {soc2: [CC7.1], iso27001: [A.8.1], nist_800_53: [CM-8]}
+x-edr: &edr {soc2: [CC6.8, CC7.2], iso27001: [A.8.7, A.8.16], nist_800_53: [SI-3, SI-4]}
+x-hr-records: &hr_records {soc2: [CC6.2], iso27001: [A.5.16], nist_800_53: [IA-4, PS-4]}
+x-training: &training {soc2: [CC1.4], iso27001: [A.6.3], nist_800_53: [AT-2]}
+x-vendor: &vendor {soc2: [CC9.2], iso27001: [A.5.19, A.5.22], nist_800_53: [SA-9, SR-6]}
+x-monitoring: &monitoring {soc2: [CC7.2, CC7.3], iso27001: [A.8.16], nist_800_53: [SI-4, AU-6]}
+
+checks:
+  # AWS
+  aws.iam.root_mfa: *mfa_admin
+  aws.iam.root_access_keys: {soc2: [CC6.1, CC6.3], iso27001: [A.8.2], nist_800_53: ["AC-6(5)", IA-5]}
+  aws.iam.root_recent_use: {soc2: [CC6.3], iso27001: [A.8.2], nist_800_53: ["AC-6(5)"]}
+  aws.iam.user_mfa: *mfa_users
+  aws.iam.inactive_users: *inactive
+  aws.iam.access_key_rotation: *key_rotation
+  aws.iam.password_policy: *password
+  aws.cloudtrail.multi_region_logging: *logging
+  aws.cloudtrail.log_validation: {soc2: [CC7.2], iso27001: [A.8.15], nist_800_53: [AU-9]}
+  aws.guardduty.enabled: *monitoring
+  aws.kms.key_rotation: {soc2: [CC6.1], iso27001: [A.8.24], nist_800_53: [SC-12]}
+  aws.s3.default_encryption: *encrypt_rest
+  aws.s3.account_public_access_block: *public_data
+  aws.ec2.ebs_default_encryption: *encrypt_rest
+  aws.rds.storage_encryption: *encrypt_rest
+  aws.rds.backups: *backup
+  # Google Cloud
+  gcp.iam.primitive_roles: {soc2: [CC6.3], iso27001: [A.5.15, A.8.2], nist_800_53: [AC-6]}
+  gcp.iam.sa_key_rotation: *key_rotation
+  gcp.logging.data_access_audit_logs: *logging
+  gcp.storage.uniform_access: {soc2: [CC6.1], iso27001: [A.5.15], nist_800_53: [AC-3]}
+  gcp.storage.no_public_buckets: *public_data
+  gcp.sql.backups_enabled: *backup
+  gcp.sql.require_ssl: {soc2: [CC6.7], iso27001: [A.8.24], nist_800_53: [SC-8]}
+  # Azure
+  azure.storage.secure_transfer: {soc2: [CC6.7], iso27001: [A.8.24], nist_800_53: [SC-8]}
+  azure.storage.no_public_blob_access: *public_data
+  azure.storage.encryption_at_rest: *encrypt_rest
+  azure.monitor.activity_log_export: {soc2: [CC7.2], iso27001: [A.8.15], nist_800_53: [AU-2, AU-11]}
+  azure.sql.tde_enabled: *encrypt_rest
+  azure.defender.plans_enabled: *monitoring
+  # Okta
+  okta.policy.mfa_required: *mfa_users
+  okta.policy.password_strength: *password
+  okta.users.inactive: *inactive
+  okta.admins.mfa_enrolled: *mfa_admin
+  # Entra ID
+  entra.ca.mfa_all_users: *mfa_users
+  entra.mfa.registration: *mfa_users
+  entra.users.inactive: *inactive
+  entra.roles.global_admin_count: *priv_count
+  # Google Workspace
+  google_workspace.users.2sv_enrolled: *mfa_users
+  google_workspace.users.2sv_enforced: *mfa_users
+  google_workspace.users.inactive: *inactive
+  google_workspace.admins.super_admin_count: *priv_count
+  # GitHub and GitLab
+  github.org.two_factor_required: *mfa_users
+  github.org.base_permissions: {soc2: [CC6.3], iso27001: [A.8.4], nist_800_53: [AC-6]}
+  github.repo.branch_protection: *branch
+  github.repo.secret_scanning: {soc2: [CC6.1, CC7.1], iso27001: [A.8.12, A.8.25], nist_800_53: [IA-5, SI-4]}
+  gitlab.group.two_factor_required: *mfa_users
+  gitlab.group.owner_count: *priv_count
+  gitlab.project.protected_default_branch: *branch
+  gitlab.project.mr_approvals: *branch
+  dependabot.alerts.sla: *vuln_sla
+  # HR
+  workday.records.complete: *hr_records
+  workday.records.manager_assigned: {soc2: [CC6.2], iso27001: [A.5.18], nist_800_53: [AC-2]}
+  bamboohr.records.complete: *hr_records
+  bamboohr.records.manager_assigned: {soc2: [CC6.2], iso27001: [A.5.18], nist_800_53: [AC-2]}
+  rippling.records.complete: *hr_records
+  rippling.records.manager_assigned: {soc2: [CC6.2], iso27001: [A.5.18], nist_800_53: [AC-2]}
+  # Endpoints
+  jamf.devices.disk_encryption: *endpoint_encrypt
+  jamf.devices.os_current: *endpoint_config
+  jamf.devices.checkin_recent: *endpoint_inventory
+  jamf.devices.firewall: {soc2: [CC6.6], iso27001: [A.8.1], nist_800_53: [SC-7]}
+  intune.devices.disk_encryption: *endpoint_encrypt
+  intune.devices.os_current: *endpoint_config
+  intune.devices.checkin_recent: *endpoint_inventory
+  intune.devices.compliant: *endpoint_config
+  crowdstrike.hosts.sensor_active: *edr
+  crowdstrike.hosts.prevention_policy: *edr
+  # Change and incidents
+  jira.changes.approved: *change_approved
+  jira.incidents.resolution_sla: *incident
+  servicenow.changes.approved: *change_approved
+  servicenow.incidents.sla: *incident
+  linear.security_issues.sla: *vuln_sla
+  # Vulnerability management
+  wiz.issues.sla: *vuln_sla
+  tenable.vulns.sla: *vuln_sla
+  tenable.assets.scan_coverage: {soc2: [CC7.1], iso27001: [A.8.8], nist_800_53: [RA-5]}
+  snyk.issues.sla: *vuln_sla
+  # Logging and monitoring
+  splunk.indexes.retention: *retention
+  splunk.alerts.enabled: *monitoring
+  datadog.logs.retention: *retention
+  datadog.monitors.notify: *monitoring
+  # Collaboration
+  microsoft_365.sharepoint.external_sharing: {soc2: [CC6.1, CC6.7], iso27001: [A.8.12], nist_800_53: [AC-3]}
+  microsoft_365.secure_score.threshold: {soc2: [CC7.1], iso27001: [A.8.9], nist_800_53: [CM-6]}
+  slack.members.two_factor: *mfa_users
+  slack.members.admin_count: *priv_count
+  # Secrets
+  vault.audit.devices_enabled: {soc2: [CC7.2], iso27001: [A.8.15], nist_800_53: [AU-2, AU-12]}
+  vault.transit.key_rotation: *key_rotation
+  vault.auth.no_userpass: {soc2: [CC6.1], iso27001: [A.8.5], nist_800_53: [IA-5]}
+  # Training and vendors
+  knowbe4.training.annual_completion: *training
+  knowbe4.training.overdue: *training
+  vendors.reviews.current: *vendor
+  vendors.soc2.current: *vendor
+  vendors.dpa.signed: {soc2: [CC9.2], iso27001: [A.5.20], nist_800_53: [SA-9]}
+  # Cross-source correlations
+  xsrc.leavers_deprovisioned: {soc2: [CC6.2, CC6.3], iso27001: [A.5.18, A.6.5], nist_800_53: ["AC-2(3)", PS-4]}
+  xsrc.orphaned_accounts: {soc2: [CC6.2], iso27001: [A.5.16, A.5.18], nist_800_53: [AC-2, IA-4]}
+  xsrc.edr_coverage: *edr
+  xsrc.new_hire_training: *training

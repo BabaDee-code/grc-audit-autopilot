@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the microsoft_365 collector. Tenant sharing settings and Secure Score. All names and domains are fictional.",
+    "context": {
+      "source": "graph"
+    }
+  },
+  "datasets": {
+    "sharepoint_settings": {
+      "sharing_capability": "externalUserAndGuestSharing",
+      "anyone_link_expiry_days": 0
+    },
+    "secure_score": {
+      "current": 68.0,
+      "max": 100.0,
+      "created": "2026-12-14T00:00:00Z"
+    }
+  }
+}

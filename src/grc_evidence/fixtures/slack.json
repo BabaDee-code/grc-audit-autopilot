@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "as_of": "2026-12-15T00:00:00Z",
+    "description": "Sample data for the slack collector. Workspace members. A leaver (carol.smith) is still active. All names and domains are fictional.",
+    "context": {
+      "team": "acme-example"
+    }
+  },
+  "datasets": {
+    "members": [
+      {
+        "id": "U00",
+        "email": "alice.nguyen@acme.example",
+        "deleted": false,
+        "is_admin": true,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U01",
+        "email": "bob.martinez@acme.example",
+        "deleted": false,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U02",
+        "email": "carol.smith@acme.example",
+        "deleted": false,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U03",
+        "email": "dana.lee@acme.example",
+        "deleted": false,
+        "is_admin": true,
+        "is_owner": true,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U04",
+        "email": "evan.brooks@acme.example",
+        "deleted": true,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U05",
+        "email": "farah.khan@acme.example",
+        "deleted": false,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U06",
+        "email": "george.ito@acme.example",
+        "deleted": false,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U07",
+        "email": "hana.park@acme.example",
+        "deleted": false,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": true
+      },
+      {
+        "id": "U08",
+        "email": "julia.rossi@acme.example",
+        "deleted": false,
+        "is_admin": false,
+        "is_owner": false,
+        "is_restricted": false,
+        "has_2fa": false
+      }
+    ]
+  }
+}
